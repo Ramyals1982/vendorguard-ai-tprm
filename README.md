@@ -1,0 +1,42 @@
+# VendorGuard AI — Third-Party AI Risk & Continuous Control Assurance Plane
+
+An executive-grade, runnable reference architecture demonstrating how regulated banks move from **"False Green" static vendor questionnaires** to **continuous, policy-as-code Third-Party AI Risk Management (TPRM)**.
+
+Designed as a **last-mile assurance plane** that feeds verified evidence upstream into existing enterprise GRC platforms (ServiceNow AI Control Tower, Credo AI, RSA Archer, IBM OpenPages) via **NIST OSCAL 1.1.2**—not a GRC replacement.
+
+---
+
+## Why This Exists: "False Green" vs. Continuous Control
+
+Traditional banking TPRM relies on annual DDQs, SOC 2 Type II PDFs, and HTTP uptime checks. Those dashboards stay **Green** while three high-impact AI risks unfold silently:
+
+1. **Silent SaaS Feature Creep (`TPAI-01`, `04`, `05`):** An approved AML vendor quietly activates an embedded GenAI copilot wrapped around an unvetted 4th-party model under dynamic click-through terms that override the MSA.
+2. **Silent Model Swap & Drift (`TPAI-02`, `03`, `09`):** A credit underwriting API keeps 99.98% uptime and 89% aggregate accuracy while a floating `:latest` alias drops multi-run consistency (`pass^3`) from 90% to 60%, fails critical edge-case contracts, leaks synthetic PII, and runs on a broad static key.
+3. **Correlated Outage, Sovereignty Drift & Burning Clocks (`TPAI-06`, `08`, `10`):** Separate Tier-1 SaaS contracts collapse onto a single 4th-party foundation-model family (**67% concentration**); an outage triggers unapproved cross-border fallback (`us-east-1`) while statutory incident clocks (4h / 36h / 72h) start burning.
+
+---
+
+## Core Capabilities
+
+* **10-Risk BFSI Register (`TPAI-01` to `TPAI-10`):** Interactive Control Tower with a 3-card **Gap Drawer** (*Current Static Control → What's Missing → Continuous Control + Honest Residual Risk*). `TPAI-07` intentionally remains **Amber** to reflect real-world black-box vendor opacity and time-boxed Board risk acceptance.
+* **Policy-as-Code Gate (`opa/tprm_policy.rego`):** Deterministic Open Policy Agent rules enforcing `ALLOW`, `CONDITIONAL_HOLD`, `BLOCK_PROMOTION`, and `FAILOVER_ACTIVE` decisions, plus an action-bound **Human-in-the-Loop (HITL)** rollback approval gate.
+* **Multi-Regulator Lens ("Test Once, Evidence Everywhere"):** Instant toggle across **India** (RBI RAAI/MRM Dec 2026, DPDP Rules), **UK** (Provision 29, FCA/PRA PS26/2), **APAC** (MAS AIRG Oct 2026), **US** (OCC 2026-54, NYDFS Part 500, 12 CFR 53.3), **EU** (DORA, EU AI Act), and **ISO/IEC 42001 / 27001 & NIST AI RMF**.
+* **FAIR Financial Risk Quantification:** Displays P50 and P90 Annualised Loss Exposure (ALE) reduction in ₹ Crore (`₹159.0 Cr → ₹33.8 Cr`, `-78.7%`) with transparent synthetic calibration assumptions.
+* **CycloneDX ML-BOM & 4th-Party Concentration Map:** Surfaces hidden multi-vendor model concentration and baseline-vs-observed sub-processor/region drift.
+* **1-Click Audit & Board Pack:** Generates a **Board Provision 29 / RBI / MAS Summary PDF** (ReportLab), a **NIST OSCAL 1.1.2 JSON Bundle**, a **Vendor Legal Gap Brief (Markdown)**, and a **SHA-256 hash-chained audit trail**.
+
+---
+
+## Architecture
+
+`3rd-Party Vendor AI / SaaS` → `Continuous Gate (OPA Rego + CycloneDX ML-BOM + Canary Replay)` → `FAIR + OSCAL Evidence Engine (FastAPI)` → `Enterprise GRC (ServiceNow / Credo AI / Archer) + Board PDF`
+
+**Stack:** Python 3.12 · FastAPI · Open Policy Agent (Rego) · ReportLab · React + Vite + Tailwind CSS · Docker Compose
+
+---
+
+## Quick Start
+
+### Option 1: Full Stack with Live OPA (Docker Compose)
+```bash
+docker compose up --build

@@ -1,0 +1,327 @@
+{
+  "metadata": {
+    "project": "VendorGuard AI — Third-Party AI Risk & Continuous Control Assurance Plane",
+    "version": "1.0.0",
+    "currency": "INR_CR",
+    "calibration_note": "Synthetic BFSI portfolio calibration anchored to public 2026 benchmarks (IBM India Rs 25.5 Cr avg breach cost, Rs 1.79 Cr shadow-AI delta, DPDP Rs 250 Cr statutory ceiling). Recalibrates to internal bank loss-event ledgers.",
+    "default_lens": ["INDIA", "UK", "APAC"]
+  },
+  "regulatory_lenses": {
+    "INDIA": {
+      "label": "India: RBI Dec 2026 & DPDP",
+      "status": "RBI RAAI/MRM (Dec 2026 guidance); DPDP Phase 2 live Nov 2026, core duties May 13, 2027"
+    },
+    "UK": {
+      "label": "UK: PS26/2 & Provision 29",
+      "status": "Provision 29 live (FY 2026+); FCA/PRA PS26/2 effective Mar 18, 2027"
+    },
+    "APAC": {
+      "label": "APAC: MAS AIRG (Oct 2026)",
+      "status": "Core inventory due Oct 7, 2027; Third-party AI duties due Oct 7, 2028"
+    },
+    "US": {
+      "label": "US: OCC 2026-54 & NYDFS 500",
+      "status": "NYDFS 500 in force; OCC 2026-54 (Nov 2026) & BPI guidance (Dec 2026)"
+    },
+    "EU": {
+      "label": "EU: DORA & EU AI Act",
+      "status": "DORA live; AI Act Art. 50 live (Aug 2026), Annex III high-risk due Dec 2, 2027"
+    },
+    "STANDARDS": {
+      "label": "ISO 42001 / 27001 & NIST",
+      "status": "ISO/IEC 42001:2023, ISO/IEC 27001:2022, NIST AI RMF 1.0"
+    }
+  },
+  "controls": [
+    {
+      "id": "TPAI-01",
+      "title": "Silent Embedded AI (Feature Creep) & Shadow AI",
+      "category": "Discovery & Intake",
+      "automation_type": "CI / Discovery-Gated",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_1",
+      "owner_role": "Head of TPRM & AI Governance",
+      "static_control": "Annual vendor DDQs, one-time procurement intake questionnaires, and static acceptable-use policies.",
+      "whats_missing": "Approved SaaS vendors silently enable embedded GenAI copilots mid-contract, and staff paste sensitive records into unvetted tools. Annual DDQs stay Green for months while unassessed AI runs live.",
+      "continuous_control": "Automated vendor release/AIBOM delta monitoring paired with proxy discovery feeds a living AI Inventory that flips unapproved AI features to CONDITIONAL HOLD until risk-tiered.",
+      "residual_risk_note": "Low residual risk for managed endpoints; personal/BYOD leakage still requires endpoint DLP and staff training.",
+      "evidence_artifact": "Living AI Inventory JSON + OPA Conditional Hold Decision Log",
+      "fair_calibration": {
+        "static_p50_cr": 14.2,
+        "static_p90_cr": 24.0,
+        "continuous_p50_cr": 2.6,
+        "continuous_p90_cr": 5.1,
+        "driver": "High loss-event frequency from undetected SaaS GenAI rollout and shadow-AI data exposure."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI RAAI (Dec 2026) lifecycle & 3rd-party deps; RBI MRM para 6 & 8",
+        "UK": "FCA/PRA PS26/2 & FG26/4 (material 3rd-party register + significant change notice)",
+        "APAC": "MAS AIRG Sec 3–4 (evergreen AI identification, inventory & materiality)",
+        "US": "OCC 2023-17 lifecycle; NYDFS 500.13(a) asset inventory; BPI Dec 2026 new features",
+        "EU": "DORA Art. 28(3) Register of Information; EU AI Act Art. 6 / Annex III",
+        "STANDARDS": "ISO/IEC 42001 A.10.3; NIST AI RMF GV-6.1"
+      }
+    },
+    {
+      "id": "TPAI-02",
+      "title": "Unilateral Model Updates, Alias Swaps & Drift",
+      "category": "Change & Drift Assurance",
+      "automation_type": "Runtime & CI-Tested",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_2",
+      "owner_role": "Model Risk & AI Validation Lead",
+      "static_control": "Contractual notice-of-change clauses, periodic annual validation, and basic HTTP uptime/latency monitoring.",
+      "whats_missing": "Floating aliases ('latest') change weights silently, serving bugs alter responses with 100% HTTP uptime, and aggregate accuracy masks broken AML/credit edge cases and dropping pass^3 consistency.",
+      "continuous_control": "Pinned dated model snapshots at the gateway plus daily replayable canary behavior-contract tests (reusing governed-agent assertions) that block promotion on edge-case or consistency regressions.",
+      "residual_risk_note": "Canary tests catch known critical behaviors; novel emergent failure modes still require periodic human red-teaming.",
+      "evidence_artifact": "Pinned Model Snapshot Manifest + Canary Diff & pass^3 Regression Report",
+      "fair_calibration": {
+        "static_p50_cr": 19.5,
+        "static_p90_cr": 32.0,
+        "continuous_p50_cr": 3.8,
+        "continuous_p90_cr": 7.2,
+        "driver": "Silent compliance/AML escalation misses and erroneous credit outputs compounding over weeks."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI MRM para 47 (compensating baseline testing for 3rd-party updates); RAAI monitoring",
+        "UK": "UK Provision 29 (continuous monitoring of material control effectiveness)",
+        "APAC": "MAS AIRG lifecycle controls (change management, evaluation & ongoing monitoring)",
+        "US": "OCC Bulletin 2026-54 supervisory eval; OCC 2023-17 monitoring; BPI Dec 2026 retesting",
+        "EU": "EU AI Act Art. 11 / Annex IV versioned tech docs; DORA Art. 28 monitoring",
+        "STANDARDS": "ISO/IEC 42001 A.10.3; ISO/IEC 27001 A.5.22; NIST AI RMF GV-6.1"
+      }
+    },
+    {
+      "id": "TPAI-03",
+      "title": "Data Leakage, Secondary Training & Retention Breach",
+      "category": "Data Privacy & Security",
+      "automation_type": "Runtime-Enforced",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_2",
+      "owner_role": "CISO & Data Protection Officer (DPO)",
+      "static_control": "Standard NDA/DPA language and one-time privacy review signed during initial vendor onboarding.",
+      "whats_missing": "Prompts, tool outputs, and support logs can quietly land in vendor caches or model-training pipelines; legal paperwork alone cannot stop PII/MNPI from leaving the bank perimeter.",
+      "continuous_control": "Gateway-verified Zero-Data-Retention (ZDR) / no-training headers combined with inline PII/MNPI redaction before outbound API egress and automated deletion-clock tracking.",
+      "residual_risk_note": "Outbound redaction minimizes leak severity; vendor-side log purging still relies on contractual attestation and right-to-audit checks.",
+      "evidence_artifact": "Outbound PII Redaction Log + Gateway ZDR Config Verification Hash",
+      "fair_calibration": {
+        "static_p50_cr": 25.5,
+        "static_p90_cr": 48.0,
+        "continuous_p50_cr": 4.1,
+        "continuous_p90_cr": 8.5,
+        "driver": "Calibrated to IBM India Rs 25.5 Cr avg breach cost and DPDP statutory penalty exposure."
+      },
+      "regulatory_mapping": {
+        "INDIA": "DPDP Rule 6 (reasonable security safeguards) & Rule 8(3) (1-yr logs incl. processors); RBI RAAI",
+        "UK": "UK Provision 29 (material data-protection control declaration)",
+        "APAC": "MAS AIRG unstructured data governance, privacy & security controls",
+        "US": "BPI Dec 2026 (no-training & retention/deletion); GLBA / Reg P / Reg S-P; NYDFS 500.14",
+        "EU": "DORA Art. 30 (data confidentiality, integrity & return); GDPR storage limits",
+        "STANDARDS": "ISO/IEC 42001 A.10.3; ISO/IEC 27001 A.5.20"
+      }
+    },
+    {
+      "id": "TPAI-04",
+      "title": "Dynamic Click-Through Terms & Unenforceable AI Contracts",
+      "category": "Legal & Contracting",
+      "automation_type": "Contract-Gated",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_1",
+      "owner_role": "Legal & Vendor Management Lead",
+      "static_control": "Legacy IT outsourcing MSAs and generic SaaS agreements reviewed only at multi-year renewal.",
+      "whats_missing": "Vendors introduce online click-through AI terms that silently override negotiated MSAs—stripping out training opt-outs, change-notice windows, audit rights, and liability caps.",
+      "continuous_control": "OPA contract-completeness gate checking mandatory AI Addendum clauses (MSA precedence over click-through terms, ZDR, change notice, exit rights) plus automated hash-diff monitoring of vendor ToS URLs.",
+      "residual_risk_note": "Frontier AI labs hold strong bargaining leverage; unclosed commercial gaps require formal time-boxed executive risk acceptance.",
+      "evidence_artifact": "AI Addendum Clause Gate Checklist + Automated Legal Gap Redline Brief",
+      "fair_calibration": {
+        "static_p50_cr": 9.8,
+        "static_p90_cr": 18.0,
+        "continuous_p50_cr": 2.1,
+        "continuous_p90_cr": 4.5,
+        "driver": "Unrecoverable vendor liability, forced disputes, and regulatory censure for weak contractual controls."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI RAAI contractual accountability; RBI MRM para 3 (bank remains fully accountable)",
+        "UK": "FCA/PRA PS26/2 & SS2/21 (mandatory contract alignment for material arrangements)",
+        "APAC": "MAS AIRG third-party AI accountability (responsibility cannot be outsourced)",
+        "US": "BPI Dec 16, 2026 (anti-click-through precedence & liability); OCC 2023-17; NYDFS 500.11",
+        "EU": "DORA Art. 28(1)(a) & Art. 30 (mandatory clauses, audit & termination rights)",
+        "STANDARDS": "ISO/IEC 42001 A.10.2 & A.10.3; ISO/IEC 27001 A.5.20"
+      }
+    },
+    {
+      "id": "TPAI-05",
+      "title": "Nth-Party / Sub-Processor Opacity & Supply-Chain Blind Spots",
+      "category": "Supply Chain & AIBOM",
+      "automation_type": "CI / Discovery-Gated",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_1",
+      "owner_role": "Third-Party Cyber Risk Lead",
+      "static_control": "Asking Tier-1 SaaS vendors to self-report subcontractors in static onboarding spreadsheets.",
+      "whats_missing": "Multiple banking SaaS tools secretly wrap the same 4th-party foundation-model API or pull in unvetted plugins/MCP connectors—creating invisible cascading exposure.",
+      "continuous_control": "Machine-readable CycloneDX ML-BOM / AIBOM tracking vendor -> foundation model -> cloud host -> sub-processor, automatically flagging any newly added 4th-party dependency for review.",
+      "residual_risk_note": "Depends on contractual AIBOM disclosure obligations; unannounced 5th-party infra shifts remain partially opaque.",
+      "evidence_artifact": "CycloneDX ML-BOM Manifest + Automated Baseline-vs-Observed Diff Log",
+      "fair_calibration": {
+        "static_p50_cr": 12.4,
+        "static_p90_cr": 21.5,
+        "continuous_p50_cr": 3.0,
+        "continuous_p90_cr": 6.0,
+        "driver": "Hidden 4th-party compromise or unapproved sub-processor handling regulated banking data."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI RAAI supply-chain dependencies; RBI MRM para 54 (external API/3rd-party integration); CERT-In AIBOM v2.0",
+        "UK": "FCA/PRA PS26/2 & FG26/4 (subcontractor & intra-group dependencies in register)",
+        "APAC": "MAS AIRG third-party AI supply-chain risk assessment",
+        "US": "OCC 2023-17 subcontractors; BPI Dec 2026 sub-processor visibility; NYDFS 500.11",
+        "EU": "DORA Art. 28 (subcontracting chain, advance notice & objection rights)",
+        "STANDARDS": "ISO/IEC 42001 A.10.3; ISO/IEC 27001 A.5.21"
+      }
+    },
+    {
+      "id": "TPAI-06",
+      "title": "Provider Outage, Concentration Risk & Vendor Lock-In",
+      "category": "Operational Resilience",
+      "automation_type": "Runtime-Enforced",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_3",
+      "owner_role": "Head of Operational Resilience",
+      "static_control": "Standard 99.9% SLA credit clauses and static annual BCP/DR documents stored in SharePoint.",
+      "whats_missing": "SLA credits do not keep fraud triage or customer operations running during a frontier-lab outage—and hidden 4th-party concentration means 3 separate SaaS vendors can fail simultaneously.",
+      "continuous_control": "Live 4th-party concentration heatmap (% of Tier-1 workflows per model family) paired with an OPA-controlled failover gateway switching cleanly to a pre-validated secondary model or HUMAN-ONLY safe mode.",
+      "residual_risk_note": "Secondary fallback models may run at slightly lower automation throughput until primary service recovers; exit drills must run semi-annually.",
+      "evidence_artifact": "4th-Party Concentration Heatmap + Tested Failover Execution & Recovery Receipt",
+      "fair_calibration": {
+        "static_p50_cr": 24.8,
+        "static_p90_cr": 44.0,
+        "continuous_p50_cr": 5.4,
+        "continuous_p90_cr": 10.8,
+        "driver": "Multi-workflow banking disruption when a single underlying foundation model suffers an outage."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI MRM para 9 (single-provider risk appetite); RBI RAAI BCP & exit arrangements",
+        "UK": "FCA/PRA PS26/2 (impact tolerance in hours per Important Business Service)",
+        "APAC": "MAS AIRG operational & cyber resilience for third-party AI",
+        "US": "OCC 2023-17 contingency & termination; NYDFS 500.16 tested BCP/IR",
+        "EU": "DORA Art. 28 (multi-vendor strategy, concentration risk & tested exit plans)",
+        "STANDARDS": "NIST AI RMF GV-6.2 (contingency processes); ISO/IEC 27001 A.5.30"
+      }
+    },
+    {
+      "id": "TPAI-07",
+      "title": "Black-Box Opacity, Explainability & Audit-Rights Gap",
+      "category": "Assurance & Auditability",
+      "automation_type": "Human-Attested + Runtime-Logged",
+      "baseline_status": "AMBER",
+      "simulation_group": "BOARD_PACK",
+      "owner_role": "Chief Internal Auditor / Head of AI Assurance",
+      "static_control": "Collecting vendor SOC 2 Type II badges, ISO 27001 certificates, and marketing model cards during procurement.",
+      "whats_missing": "SOC 2 tests IT security controls—not model bias, decision logic, or reconstructibility. Frontier vendors rarely grant access to weights or training corpora, leaving examiners without decision-level proof.",
+      "continuous_control": "Require ISO/IEC 42001 assurance and AI Impact Assessments alongside bank-owned immutable decision logging (prompt, retrieved context, model ID, policy decision, human override) for full decision reconstructibility.",
+      "residual_risk_note": "INTENTIONAL AMBER: Proprietary vendor weights remain uninspectable. Compensated via bank-side input/output logging, independent canary replays, and 1-year contract exit options.",
+      "evidence_artifact": "Hash-Chained Decision Audit Trail + Board Provision 29 Material Control Pack",
+      "fair_calibration": {
+        "static_p50_cr": 11.2,
+        "static_p90_cr": 19.0,
+        "continuous_p50_cr": 4.9,
+        "continuous_p90_cr": 9.2,
+        "driver": "Adverse audit findings, inability to defend customer credit/AML decisions, and supervisory MRA/MRIA."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI RAAI traceable/explainable by design; RBI MRM para 55 (AI disclosure + human help)",
+        "UK": "UK Provision 29 (annual Board declaration + integrated 3LoD assurance)",
+        "APAC": "MAS AIRG transparency, explainability, independent testing & auditability",
+        "US": "OCC 2026-54 consequence-based oversight; OCC 2023-17 independent review",
+        "EU": "EU AI Act Art. 50 transparency, Art. 19 & 26(6) 6-mo decision logs; DORA Art. 30",
+        "STANDARDS": "ISO/IEC 42001 A.10.3 & A.10.4 (user limitations/disclosures)"
+      }
+    },
+    {
+      "id": "TPAI-08",
+      "title": "Cross-Border Processing, Sovereignty & Unlawful Transfers",
+      "category": "Data Sovereignty",
+      "automation_type": "Runtime-Enforced",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_3",
+      "owner_role": "Data Governance & Privacy Lead",
+      "static_control": "Recording the vendor's primary hosting region once in the onboarding register.",
+      "whats_missing": "Inference failover, safety moderation APIs, or 24/7 vendor support can silently route banking prompts to GPUs or analysts in unapproved jurisdictions without alerting Legal or DPO.",
+      "continuous_control": "Geo-fenced API endpoint allow-lists enforced in OPA policy-as-code plus continuous comparison of declared vs. observed processing and fallback regions.",
+      "residual_risk_note": "Blocks unapproved API endpoints automatically; vendor-internal human support access still requires contractual geo-restrictions.",
+      "evidence_artifact": "Geo-Fence Policy Enforcement Log + Declared vs. Observed Region Verification",
+      "fair_calibration": {
+        "static_p50_cr": 10.6,
+        "static_p90_cr": 20.0,
+        "continuous_p50_cr": 1.9,
+        "continuous_p90_cr": 4.0,
+        "driver": "Cross-border data localization violations and regulatory enforcement orders."
+      },
+      "regulatory_mapping": {
+        "INDIA": "DPDP cross-border transfer restrictions; RBI data localization & RAAI residency",
+        "UK": "FCA/PRA PS26/2 register fields (service location & materiality)",
+        "APAC": "MAS AIRG local management accountability & data residency controls",
+        "US": "BPI Dec 2026 data location & export disclosures; GLBA / BSA restrictions",
+        "EU": "DORA Art. 30 (data/service locations & advance notice of location changes)",
+        "STANDARDS": "ISO/IEC 27001 A.5.20 & A.5.21"
+      }
+    },
+    {
+      "id": "TPAI-09",
+      "title": "Agentic Over-Privilege & Blurred Liability",
+      "category": "Identity & Human Oversight",
+      "automation_type": "Runtime-Enforced",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_2",
+      "owner_role": "IAM & Cyber Risk Lead",
+      "static_control": "Shared long-lived service API keys, generic 'Approve/Reject' popups, and vague vendor responsibility splits.",
+      "whats_missing": "Vendor-hosted agents inherit broad API privileges across steps, confident AI summaries trigger human rubber-stamping, and neither bank nor vendor clearly owns autonomous errors.",
+      "continuous_control": "Per-agent unique non-human identity with short-lived scoped tokens, hard transaction limits, action-bound human approval cards (showing raw parameters + blast radius), and a signed activity-level RACI.",
+      "residual_risk_note": "Reduces blast radius sharply; reviewer fatigue still requires monitoring human override rates and workload capacity.",
+      "evidence_artifact": "Scoped Token & Action-Bound Human Approval Audit Record + Activity RACI",
+      "fair_calibration": {
+        "static_p50_cr": 16.0,
+        "static_p90_cr": 29.5,
+        "continuous_p50_cr": 3.2,
+        "continuous_p90_cr": 6.4,
+        "driver": "Unauthorized downstream actions, privilege escalation, and unattributed financial/customer harm."
+      },
+      "regulatory_mapping": {
+        "INDIA": "RBI MRM para 54–55 (agentic controls & human help); RBI RAAI agentic safeguards",
+        "UK": "UK Provision 29 (named control ownership & executive accountability)",
+        "APAC": "MAS AIRG agentic human oversight boundaries & intervention rights",
+        "US": "OCC 2026-54 transfer of agency & oversight; BPI Dec 8, 2026 agent access; NYDFS 500.7/500.12",
+        "EU": "EU AI Act human oversight design; DORA access & cyber controls",
+        "STANDARDS": "ISO/IEC 42001 A.10.2 (activity-level RACI)"
+      }
+    },
+    {
+      "id": "TPAI-10",
+      "title": "Unmanaged Vendor Incidents & Missed Regulatory Clocks",
+      "category": "Incident & Regulatory Response",
+      "automation_type": "Runtime-Enforced",
+      "baseline_status": "GREEN",
+      "simulation_group": "TOGGLE_3",
+      "owner_role": "SOC & Regulatory Reporting Lead",
+      "static_control": "Waiting for vendor emails or status pages, followed by manual email escalation to SOC and Legal.",
+      "whats_missing": "By the time a vendor confirms an AI leak or outage, overlapping statutory timers (4h, 24h, 36h, 72h) are already burning while teams manually figure out which banking services are affected.",
+      "continuous_control": "Automated vendor-incident ingestion mapping affected vendors directly to Important Business Services and impact tolerances, launching live regulator countdown clocks and pre-packaging an OSCAL evidence bundle.",
+      "residual_risk_note": "Automation accelerates triage and filing readiness; formal regulatory classification still requires Legal and CISO sign-off.",
+      "evidence_artifact": "Live Regulatory Clock Tracker + Hash-Chained OSCAL Incident Evidence Bundle",
+      "fair_calibration": {
+        "static_p50_cr": 15.0,
+        "static_p90_cr": 28.0,
+        "continuous_p50_cr": 2.8,
+        "continuous_p90_cr": 5.8,
+        "driver": "Late statutory breach filings, regulatory fines, and prolonged uncontained operational impact."
+      },
+      "regulatory_mapping": {
+        "INDIA": "DPDP Rule 7 (without delay + 72-hr detailed report to Board); RBI RAAI incident response",
+        "UK": "FCA/PRA PS26/2 & FG26/3 (phased incident reporting for consumer harm / safety & soundness)",
+        "APAC": "MAS AIRG incident identification, response & unexpected-behavior handling",
+        "US": "NYDFS 500.17(a)(1) (72-hr incl. 3rd-party); 12 CFR 53.3 (36-hr federal notice)",
+        "EU": "DORA Art. 19 (4-hr post-classification / max 24-hr awareness; 72-hr intermediate; 1-mo final)",
+        "STANDARDS": "NIST AI RMF GV-6.2; ISO/IEC 27001 A.5.22"
+      }
+    }
+  ]
+}
