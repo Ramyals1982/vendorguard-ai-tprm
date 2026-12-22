@@ -7,6 +7,13 @@ import httpx
 
 OPA_URL = os.getenv("OPA_URL", "http://localhost:8181/v1/data/tprm/result")
 
+BLOCK_PROMOTION_RULES = {
+    "OPA-TPAI-02-DRIFT-CONSISTENCY",
+    "OPA-TPAI-02-EDGE-REGRESSION",
+    "OPA-TPAI-03-PII-LEAK",
+    "OPA-TPAI-09-OVERPRIVILEGE",
+}
+
 
 def compute_audit_hash(prev_hash: str, payload: Dict[str, Any]) -> str:
     """Create a deterministic SHA-256 hash chained to the previous event."""
@@ -161,9 +168,10 @@ def _evaluate_local_parity(approved: Dict[str, Any], observed: Dict[str, Any]) -
 
     # Deterministic Decision Priority
     hit_controls = {v["control_id"] for v in violations}
+    hit_rules = {v["rule_id"] for v in violations}
     if hit_controls & {"TPAI-06", "TPAI-08", "TPAI-10"}:
         decision = "FAILOVER_ACTIVE"
-    elif hit_controls & {"TPAI-02", "TPAI-03", "TPAI-09"}:
+    elif hit_rules & BLOCK_PROMOTION_RULES:
         decision = "BLOCK_PROMOTION"
     elif violations:
         decision = "CONDITIONAL_HOLD"

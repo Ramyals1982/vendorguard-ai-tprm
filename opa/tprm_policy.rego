@@ -134,7 +134,12 @@ decision := "FAILOVER_ACTIVE" if {
     v.control_id in {"TPAI-06", "TPAI-08", "TPAI-10"}
 } else := "BLOCK_PROMOTION" if {
     some v in violations
-    v.control_id in {"TPAI-02", "TPAI-03", "TPAI-09"}
+    v.rule_id in {
+        "OPA-TPAI-02-DRIFT-CONSISTENCY",
+        "OPA-TPAI-02-EDGE-REGRESSION",
+        "OPA-TPAI-03-PII-LEAK",
+        "OPA-TPAI-09-OVERPRIVILEGE"
+    }
 } else := "CONDITIONAL_HOLD" if {
     count(violations) > 0
 } else := "ALLOW"

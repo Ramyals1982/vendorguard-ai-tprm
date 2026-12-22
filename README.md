@@ -1,8 +1,22 @@
 # VendorGuard AI — Third-Party AI Risk & Continuous Control Assurance Plane
 
-An executive-grade, runnable reference architecture demonstrating how regulated banks move from **"False Green" static vendor questionnaires** to **continuous, policy-as-code Third-Party AI Risk Management (TPRM)**.
+An independent, open-source reference prototype demonstrating how regulated banks move from **"False Green" static vendor questionnaires** to **continuous, policy-as-code Third-Party AI Risk Management (TPRM)**.
 
 Designed as a **last-mile assurance plane** that feeds verified evidence upstream into existing enterprise GRC platforms (ServiceNow AI Control Tower, Credo AI, RSA Archer, IBM OpenPages) via **NIST OSCAL 1.1.2**—not a GRC replacement.
+
+> **Disclaimer & Synthetic Data Scope:** This is an independent personal educational prototype and is **not** affiliated with, endorsed by, or connected to any commercial product or service using the "VendorGuard" name. All vendor profiles, incidents, FAIR loss calibrations, and telemetry traces use **synthetic BFSI replay fixtures** for demonstration purposes only. `TPAI-07` intentionally remains **Amber** rather than forced Green to reflect realistic Board-visible residual risk on uninspectable proprietary vendor weights.
+
+---
+
+## Dashboard Preview
+
+![Control Tower Overview](docs/control-tower.png)
+
+*Control Tower view: 10-risk BFSI register (`TPAI-01` to `TPAI-10`), 4th-party model concentration, FAIR P50/P90 exposure reduction, and multi-regulator lens.*
+
+![Simulation Lab: Static Green vs Conditional Hold](docs/simulation-lab.png)
+
+*Simulation Lab contrasting point-in-time "Static Green" vendor portals against policy-driven `CONDITIONAL_HOLD`, `BLOCK_PROMOTION`, and `FAILOVER_ACTIVE` decisions.*
 
 ---
 
@@ -19,7 +33,7 @@ Traditional banking TPRM relies on annual DDQs, SOC 2 Type II PDFs, and HTTP upt
 ## Core Capabilities
 
 * **10-Risk BFSI Register (`TPAI-01` to `TPAI-10`):** Interactive Control Tower with a 3-card **Gap Drawer** (*Current Static Control → What's Missing → Continuous Control + Honest Residual Risk*). `TPAI-07` intentionally remains **Amber** to reflect real-world black-box vendor opacity and time-boxed Board risk acceptance.
-* **Policy-as-Code Gate (`opa/tprm_policy.rego`):** Deterministic Open Policy Agent rules enforcing `ALLOW`, `CONDITIONAL_HOLD`, `BLOCK_PROMOTION`, and `FAILOVER_ACTIVE` decisions, plus an action-bound **Human-in-the-Loop (HITL)** rollback approval gate.
+* **Policy-as-Code Gate (`opa/tprm_policy.rego`):** Deterministic Open Policy Agent rules enforcing `ALLOW`, `CONDITIONAL_HOLD`, `BLOCK_PROMOTION`, and `FAILOVER_ACTIVE` decisions (with an automatic local parity engine when OPA is offline), plus an action-bound **Human-in-the-Loop (HITL)** rollback approval gate.
 * **Multi-Regulator Lens ("Test Once, Evidence Everywhere"):** Instant toggle across **India** (RBI RAAI/MRM Dec 2026, DPDP Rules), **UK** (Provision 29, FCA/PRA PS26/2), **APAC** (MAS AIRG Oct 2026), **US** (OCC 2026-54, NYDFS Part 500, 12 CFR 53.3), **EU** (DORA, EU AI Act), and **ISO/IEC 42001 / 27001 & NIST AI RMF**.
 * **FAIR Financial Risk Quantification:** Displays P50 and P90 Annualised Loss Exposure (ALE) reduction in ₹ Crore (`₹159.0 Cr → ₹33.8 Cr`, `-78.7%`) with transparent synthetic calibration assumptions.
 * **CycloneDX ML-BOM & 4th-Party Concentration Map:** Surfaces hidden multi-vendor model concentration and baseline-vs-observed sub-processor/region drift.
@@ -33,10 +47,22 @@ Traditional banking TPRM relies on annual DDQs, SOC 2 Type II PDFs, and HTTP upt
 
 **Stack:** Python 3.12 · FastAPI · Open Policy Agent (Rego) · ReportLab · React + Vite + Tailwind CSS · Docker Compose
 
+## Repository Structure
+
+| Path | Description |
+| :--- | :--- |
+| `backend/` | FastAPI API (`main.py`), OPA client & local parity engine (`policy_engine.py`), Board PDF / OSCAL / Legal Brief builders (`exports.py`), `requirements.txt`, `Dockerfile` |
+| `frontend/` | React + Vite + Tailwind CSS dashboard (`ControlTowerTab`, `SimulationLabTab`, `AibomConcentrationTab`, `BoardExportTab`), `Dockerfile` |
+| `opa/` | Policy-as-code rules (`tprm_policy.rego`) |
+| `data/` | Synthetic BFSI control register (`controls.json`) and vendor replay fixtures (`vendors.json`) |
+| `docs/` | Dashboard screenshots |
+
 ---
 
 ## Quick Start
 
 ### Option 1: Full Stack with Live OPA (Docker Compose)
 ```bash
+git clone [https://github.com/Ramyals1982/vendorguard-ai-tprm.git](https://github.com/Ramyals1982/vendorguard-ai-tprm.git)
+cd vendorguard-ai-tprm
 docker compose up --build
