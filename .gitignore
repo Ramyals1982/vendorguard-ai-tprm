@@ -1,7 +1,16 @@
-
+# Python
 .venv/
 __pycache__/
 *.py[cod]
+
+# Node / Vite
 node_modules/
-.env
 dist/
+.vite/
+
+# Secrets & OS clutter
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
