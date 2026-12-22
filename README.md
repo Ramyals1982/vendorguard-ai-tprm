@@ -20,9 +20,9 @@ Designed as a **last-mile assurance plane** that feeds verified evidence upstrea
 
 ---
 
-## Why This Exists: "False Green" vs. Continuous Control
+## Why This Exists: Infrastructure Green vs. AI Behaviour Blind Spots
 
-Traditional banking TPRM relies on annual DDQs, SOC 2 Type II PDFs, and HTTP uptime checks. Those dashboards stay **Green** while three high-impact AI risks unfold silently:
+Mature banks already run strong GRC stacks, continuous external cyber ratings, and APM tools. Yet those dashboards can still stay **Green** on infrastructure and uptime while three high-impact third-party AI risks unfold silently:
 
 1. **Silent SaaS Feature Creep (`TPAI-01`, `04`, `05`):** An approved AML vendor quietly activates an embedded GenAI copilot wrapped around an unvetted 4th-party model under dynamic click-through terms that override the MSA.
 2. **Silent Model Swap & Drift (`TPAI-02`, `03`, `09`):** A credit underwriting API keeps 99.98% uptime and 89% aggregate accuracy while a floating `:latest` alias drops multi-run consistency (`pass^3`) from 90% to 60%, fails critical edge-case contracts, leaks synthetic PII, and runs on a broad static key.
