@@ -1,8 +1,8 @@
 # VendorGuard AI — Third-Party AI Risk & Continuous Control Assurance Plane
 
-An independent, open-source reference prototype demonstrating how regulated banks move from **"False Green" static vendor questionnaires** to **continuous, policy-as-code Third-Party AI Risk Management (TPRM)**.
+An independent, open-source reference prototype exploring how regulated banks extend existing vendor risk monitoring beyond infrastructure and uptime into continuous, policy-as-code Third-Party AI Risk Management (TPRM).
 
-Designed as a **last-mile assurance plane** that feeds verified evidence upstream into existing enterprise GRC platforms (ServiceNow AI Control Tower, Credo AI, RSA Archer, IBM OpenPages) via **NIST OSCAL 1.1.2**—not a GRC replacement.
+Designed as a **last-mile assurance plane** (not a GRC replacement) that feeds verified evidence upstream into existing enterprise GRC platforms like ServiceNow AI Control Tower, Credo AI, RSA Archer, or IBM OpenPages via **NIST OSCAL 1.1.2**.
 
 > **Disclaimer & Synthetic Data Scope:** This is an independent personal educational prototype and is **not** affiliated with, endorsed by, or connected to any commercial product or service using the "VendorGuard" name. All vendor profiles, incidents, FAIR loss calibrations, and telemetry traces use **synthetic BFSI replay fixtures** for demonstration purposes only. `TPAI-07` intentionally remains **Amber** rather than forced Green to reflect realistic Board-visible residual risk on uninspectable proprietary vendor weights.
 
@@ -62,7 +62,37 @@ Mature banks already run strong GRC stacks, continuous external cyber ratings, a
 ## Quick Start
 
 ### Option 1: Full Stack with Live OPA (Docker Compose)
+
 ```bash
-git clone [https://github.com/Ramyals1982/vendorguard-ai-tprm.git](https://github.com/Ramyals1982/vendorguard-ai-tprm.git)
+git clone https://github.com/Ramyals1982/vendorguard-ai-tprm.git
 cd vendorguard-ai-tprm
 docker compose up --build
+```
+
+* **Dashboard:** `http://localhost:5173`
+* **API Health / Swagger Docs:** `http://localhost:8000/api/health` · `http://localhost:8000/docs`
+* **Live OPA Server:** `http://localhost:8181`
+
+### Option 2: Run Locally (Without Docker)
+
+**Terminal 1 — Backend (from repo root):**
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS / Linux:      source .venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload
+```
+
+**Terminal 2 — Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
