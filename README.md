@@ -68,7 +68,7 @@ git clone https://github.com/Ramyals1982/vendorguard-ai-tprm.git
 cd vendorguard-ai-tprm
 docker compose up --build
 ```
-
+   
 * **Dashboard:** `http://localhost:5173`
 * **API Health / Swagger Docs:** `http://localhost:8000/api/health` · `http://localhost:8000/docs`
 * **Live OPA Server:** `http://localhost:8181`
